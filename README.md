@@ -4,9 +4,7 @@ SABRE trains a process reward model (PRM) for each target generator to guide ste
 
 During annotation, SABRE concentrates rollouts near the boundary between candidates that search would retain and those it would discard. It trains the PRM on both success and trial counts to account for how much evidence supports each estimate. It also uses separated intervals to select candidate pairs for ranking.
 
-## Algorithm 1: SABRE supervision generation for one problem
-
-From Appendix C of the submitted supplementary material.
+## Pseudocode
 
 ```text
 Input: problem x; target generator π; checker 𝒥; maximum depth D;
