@@ -1,8 +1,8 @@
 # SABRE: Selection-Aware Boundary Rollout Estimation for Process Reward Model Training
 
-SABRE trains a process reward model (PRM) for each target generator to guide stepwise mathematical reasoning. The same reasoning step can lead to different outcomes depending on which model continues it, so SABRE builds supervision from the target generator's own rollouts.
+SABRE trains a process reward model (PRM) for each target generator. The PRM estimates how likely that generator is to continue a candidate reasoning step to a correct final answer. Search uses this score to decide which branches to keep.
 
-During annotation, SABRE concentrates rollouts near the boundary between candidates that search would retain and those it would discard. It trains the PRM on both success and trial counts to account for how much evidence supports each estimate. It also uses separated intervals to select candidate pairs for ranking.
+When building training data, SABRE concentrates continuations near the cutoff for keeping the top *K* branches. For each candidate, it records both the number of correct completions and the total number sampled. The PRM learns from these counts, and its ranking objective uses pairs whose posterior intervals support a clear ordering.
 
 ## Pseudocode
 
